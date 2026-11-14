@@ -7,3 +7,9 @@ La aplicación incluye cinco perfiles de prueba: particular, negocio, repartidor
 Solo se publican los archivos estáticos compilados (HTML, CSS, JavaScript, icono y manifest). El repositorio privado de desarrollo, la base PostgreSQL y los trabajos de autenticación/custodia permanecen separados, sin integración. No se ofrece una API ni se recaban consultas comerciales.
 
 Versión fuente local de la demostración: commit 7b1a221, rama fix/51-demo-privacy-truth-dc; pruebas originales React 90/90 aprobadas, TypeScript y compilación aprobadas el 14 de noviembre de 2026. Esto no acredita funcionalidad real de servidor, seguridad comercial ni rentabilidad.
+
+## Revisión integral (14-nov-2026)
+**[Abrir el centro de revisión de las cinco experiencias](https://rs9drg7y9p-cmyk.github.io/mandaditos-demo/#/revision)**.
+
+La vista enumera los cinco perfiles con accesos directos, explica un recorrido para simular solicitudes y deja claros los módulos todavía no operativos. **No hay un superadministrador real, backend comercial, usuarios compartidos o sincronización entre dispositivos.** Cada persona que abra la página tendrá su propia demo local.
+Fuente exacta de esta revisión: commit local 1972e0e; TypeScript PASS, React 91/91 PASS, build Vite PASS y navegación Chrome 3/3 anchuras x 5 perfiles PASS. Ningún cliente real contactado.
