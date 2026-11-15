@@ -19,3 +19,8 @@ Se reparó exclusivamente el botón **Restablecer la demo** cuando el navegador 
 - Código fuente privado: rama fix/56-demo-corrupt-storage-reset, commit f0f95bc.
 - QA independiente: TypeScript y build PASS, 92/92 Vitest, 42/42 Chrome responsive, 18/18 recorridos funcionales y axe-core seis vistas con cero infracciones automáticas. Regresión confirmada roja antes y verde después.
 - Esta demo **no** está certificada para piloto operativo: la auditoría separada F55 encontró limitaciones pendientes sobre persistencia, validación, concurrencia y devoluciones.
+
+## F57 — endurecimiento de la DEMO, 15-nov-2026
+Se mejoró la validación de entradas en tiempo de ejecución, rechazo de datos corruptos o identificadores duplicados, respuesta visible a fallos de almacenamiento, seguimiento de devoluciones y visualización simultánea de devolución pendiente y otra entrega activa ficticia. No cambia precios experimentales ni integra servidores.
+
+Código fuente PRIVADO en la rama fix/57-codex-domain-hardening, commit c4fdd23. Verificación independiente de la compilación: TypeScript PASS, 42/42 Chrome responsive, 18/18 Chrome flujos, 4/4 Chrome escenarios extra de fallos, seis vistas con 0 infracciones automáticas axe. Vitest completo: **172 PASS, 1 FAIL**, test F55-06 de concurrencia de localStorage entre pestañas aún ROJO intencionalmente. **No hay garantías de asignación única, autenticación, dinero, pedidos reales ni sincronización entre dispositivos.** No usar para coordinar repartos de clientes. La rama visual Claude F54 es independiente y sigue pendiente.
