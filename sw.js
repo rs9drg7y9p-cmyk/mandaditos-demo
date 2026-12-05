@@ -1,6 +1,9 @@
 // Solo shell público de la DEMO. No es una caché para datos de usuarios ni una política de producción.
-const CACHE = 'mandaditos-demo-shell-v6';
+const CACHE = 'mandaditos-demo-shell-v7';
 const PREFIX = 'mandaditos-demo-shell-';
+// El navegador puede adjuntar una cookie sin exponerla en request.headers.
+// El shell demo y sus recursos estáticos se descargan siempre de forma anónima.
+const publicFetch = { credentials: 'omit', redirect: 'error' };
 // Exclusivamente respuestas de archivos PÚBLICOS dentro de la allowlist
 // del fetch handler o del instalador. Nunca caché de datos, APIs o cookies.
 function safePublicResponse(res) {
@@ -21,7 +24,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const scope = new URL(self.registration.scope);
     const shellUrl = new URL('index.html', scope);
-    const htmlRes = await fetch(shellUrl.href, { cache: 'no-store' });
+    const htmlRes = await fetch(shellUrl.href, { ...publicFetch, cache: 'no-store' });
     if (!safePublicResponse(htmlRes)) throw new Error('PWA_PUBLIC_SHELL_UNAVAILABLE');
     const html = await htmlRes.clone().text();
     const assetRefs = [...html.matchAll(/(?:src|href)\s*=\s*["'](\.\/assets\/[a-z0-9_.-]+-[a-z0-9_-]{8,}\.(?:js|css))["']/gi)]
@@ -32,7 +35,7 @@ self.addEventListener('install', (event) => {
     // Si el navegador ya descargó JS/CSS al mostrar la primera pantalla,
     // reutilizar su caché HTTP en lugar de duplicar datos móviles.
     // Los nombres contienen hash, por lo que no cambian dentro de la versión.
-    const assets = await Promise.all(assetURLs.map((u) => fetch(u, { cache: 'force-cache' })));
+    const assets = await Promise.all(assetURLs.map((u) => fetch(u, { ...publicFetch, cache: 'force-cache' })));
     if (!assets.every(safePublicResponse)) throw new Error('PWA_PUBLIC_ASSETS_NOT_CACHEABLE');
     const cache = await caches.open(CACHE);
     await cache.put(shellUrl.href, htmlRes);
@@ -69,14 +72,14 @@ self.addEventListener('fetch', (e) => {
       const cache = await caches.open(CACHE);
       const hit = await cache.match(req);
       if (hit) return hit;
-      const res = await fetch(req);
+      const res = await fetch(req, publicFetch);
       if (safePublicResponse(res)) await cache.put(req, res.clone());
       return res;
     })());
     return;
   }
 
-  const network = fetch(req);
+  const network = fetch(req, publicFetch);
   // waitUntil se registra durante el evento, antes de que el worker pueda detenerse.
   e.waitUntil(network.then(async (res) => {
     const allowed = safePublicResponse(res);
