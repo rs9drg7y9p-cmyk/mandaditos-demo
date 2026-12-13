@@ -1,4 +1,4 @@
-# Mandaditos Tepic–Xalisco — vista previa interactiva
+# Mandaditos — vista previa interactiva
 
 [Explorar la demostración](https://rs9drg7y9p-cmyk.github.io/mandaditos-demo/#/revision)
 
