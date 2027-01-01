@@ -1,5 +1,5 @@
 // Solo shell público de la DEMO. No es una caché para datos de usuarios ni una política de producción.
-const CACHE = 'mandaditos-demo-shell-v7';
+const CACHE = 'mandaditos-demo-shell-v8';
 const PREFIX = 'mandaditos-demo-shell-';
 // El navegador puede adjuntar una cookie sin exponerla en request.headers.
 // El shell demo y sus recursos estáticos se descargan siempre de forma anónima.
